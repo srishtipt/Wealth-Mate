@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WealthMate - Finance Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+      body { font-family: 'Poppins', sans-serif; }
+    </style>
+  </head>
+  <body class="bg-gradient-to-br from-blue-50 to-green-50 min-h-screen">
+    <!-- Navbar -->
+    <nav class="bg-blue-700 p-4 shadow-md sticky top-0 z-50">
+      <ul class="flex justify-center space-x-6 text-white text-lg font-semibold">
+        <li><a href="#" onclick="showSection('home')" class="hover:text-yellow-300">Home</a></li>
+        <li><a href="#" onclick="showSection('login')" class="hover:text-yellow-300">Login</a></li>
+        <li><a href="#" onclick="showSection('income')" class="hover:text-yellow-300">Income</a></li>
+        <li><a href="#" onclick="showSection('expenses')" class="hover:text-yellow-300">Expenses</a></li>
+        <li><a href="#" onclick="showSection('savings')" class="hover:text-yellow-300">Savings</a></li>
+        <li><a href="#" onclick="showSection('recommendations')" class="hover:text-yellow-300">Recommendations</a></li>
+      </ul>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="active flex flex-col justify-center items-center text-center px-6 py-16">
+      <h1 class="text-5xl font-bold text-blue-800 mb-4">Welcome to <span class="text-green-600">WealthMate</span></h1>
+      <p class="text-xl text-gray-700 italic mb-6 max-w-2xl">"Take control of your money before it takes control of you."</p>
+      <div class="mt-10">
+        <button onclick="showSection('login')" class="bg-gradient-to-r from-green-400 to-blue-500 hover:from-green-500 hover:to-blue-600 text-white font-semibold px-8 py-3 rounded-full shadow-lg transition duration-300 transform hover:scale-105">Get Started</button>
+      </div>
+      <div class="mt-12">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxITEhUTExIVFRUWFRkYGRgYFxgZHRgXGBgXGBgWGBkYIiggGBolHxoXITEhJSktLi4uGB8zODMsNygtLisBCgoKDg0OGxAQGzIlICUrLy0wLy83MC0tKy0tLS8tLS0tLS0tMC4tLS0tLS0tLS0vLS0tLS0tLS0tLS0tLS0tLf/AABEIAOEA4QMBIgACEQEDEQH/xAAbAAEAAgMBAQAAAAAAAAAAAAAABQYDBAcCAf/EAEgQAAIBAgMFBAUJBQUIAwEAAAECAAMRBCExBQYSQVEiYXGBEzKRobEHI0JSYnKywdEUJDOS8DRDU4KiY3OTs8LS4fEVVOIl/8QAGQEBAAMBAQAAAAAAAAAAAAAAAAIDBAEF/8QALhEAAgIBAwIEBQUAAwAAAAAAAAECAxESITEEQSJRcfATMmGBkTOhscHRFCNC/9oADAMBAAIRAxEAPwDuMREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBESgHf8AdK1RWpK1NajKCpKtwhiATe4J9k45JckJ2RhyX+JHbH23RxK3pNmNVOTL4j8xlPm8e0/2bDVK3NRZR1ZiFXyuR5XjO2TupYz2IXfDfBcN81SAatbO/q0wdL9W6DzPIHX+T3blWsaqVnLtlUUm2hyYADIAdnIfWM5oXZ3JYlixLMTqScyT4y5fJyD+1m3+E1/DiT87SlTbkYoXSlYvI6bERLzeIiIAiIgCIiAIiIAiIgCIiAIiIAiJH7V2tToLdjnyHMnp/XukZSUVlnUm3hEhEi9jbbSuLeq41U9OoPMSUiMlJZQaaeGIiVvaW+uGoVWpOtUshsbKLaA8yOs63ghKSjuyyRIfZe8+FrkKlUBj9FrqSegvqfC8mJ3OTqknuhOGbVpFK9VTqtVx/qM7nKD8oG7TMxxVJb5fOKNchYOBzysD4A9ZXYsoz9TByjldinYDGPSdalNuFlzB+IPUdRLrvltAYnZqVkyHpE4x9UjiUj+Yj3Tn9JvYZdd0cN6fCYzDsbKQrAnkxBs3kUU+Uri+xmpbeY+aKThU1M6Z8nmyTTptXYWNSwX7gzv/AJj7gDzkdufucGp061cgqyh1pjmCLguf+kefMS/gSdcO7Lunpaepn2IiWmwREQBERAEREAREQBERAEREAQTPFWqFFybSn7Y3iaoeChpoX1/l6nv9l8jKrbo1rfknCDkSe3N4lp9in2n+Hj0+J7tZB4LZz1m9JVJsefd0Uch3/HWbGytihe1UzJzsc9ebdfD235TyLKY1Sseqz8FjmorEfyV3aGyGpn0lIsQDewJLKeqnUju18dBMbD3hD2SqQGOjcm/Q+4+6btpDbV2NxXemBxaleTd46N7jz6jsqpVvVX90cU1JYn+S2TmnykbNKV1rgdmqoBP21Fs/FbfymT+x9utT7FW5UG1zfiTuYake/wAZP7SwNLE0TTbtI4uCOR5Mp6iTjZG2O3Jn6iluODiLJ7J0b5P94mq3w9VuJlF0Y6lRqpPMj4X6Ss7V3XxOHY9g1E5OgJy71Ga+eXeZrbJZqFenW4WARwWyOS6P4dkmci3FnnQcq57l53x3jfDVKKUwDftuDzTQL3Xzz+yO+WbC4haiK6m6soYeBF5QvlCpBzRxCEPTZeDiUgi4JYZjrdv5ZcN3KJTC0VbXgBI6Xzt75am9TNsJNza7EbtvczD1yWUGlUOrJaxPVl0PiLHvkRs/CnA08ZSqEFzh2qU2GQdaaPe3RgSLjvvL3K9v3g1qYR2OtPtA93quPAqWHmOkOK5R2VaXiS3N3dg/ulDupKPYLflNnam0qeHpmrVbhUe0nkqjmTNXdb+yUfu/mZz/AOUXaLVsV6EHsUQB3cbAFj35EDyPWHLETk7NFaZuYz5RqzNajRRV+3diR1PCQB75cd1NpVcRhxVqhQSzAcIIFgbXzJ53nMNhbFqYhwlNcr9pzoo6k9e6dfwGEWlTSmnqooA/U95185GDb3ZX08pyeZPY2IiJaahERAEREAREQBERAE1NobQSipZ2A/r3numhtvbyURYdpzoB8e4d/svKzSw1XEvx1Dp/KvcBzPv6nSZbL99MN2XQr2zLgY/HVcW/CAQn1eZHVuQHdp4m0mNmbLWmLnNuvTw/X4aTaweEWmtlHieZ8ZsWkqqNPiluzk7M7LgAT0JHYnaYRyvCTa2dwNfGeRtgfUPkyn85KV9aeGyKrk90iWnyRbbZA1Rv5k/We6O1VZgOFszbVT8DecXUVN4TOuqS7HraWzVqdodl7ZHqOjDmPhI7Z2PqYdyjA21Kf9SH+u+xk+DMOMwiVBZhpoRqD1BnLacvVDaR2FmFiXBJ4XErUUMhuD7u49DM0p9I1cPU110P0ancRybu9nO1mwOOWqMsiNVOo/Ud8VX6npltI5OvG64IfbG6yOGNA+iZiGK2+acghhxpoDcesBfM3vpPmE3n4X9Di6f7PU5HWm/2lbkPhzIOUxb87arUERKOTPe72yVRbIXy4jf2AyA3c2HXxT8WKaq9EXPbd+0xBA4LnK1yeIdLdZY3vhGOUsTxHn9joysCLg3B5yE32e2Br/dA9rKPzkDWwGN2eeKgxr4fUoRdlHeo1+8lu8ZTX3i3qpYrBMihlqM9Ls6iwqKxIYcrDnadcttyUrVhp7M3d3toYl6AoUEVSt71WNwoJLCwt62duemnSvY7aiUKro2BR3VzxtVcuztrxHIAX1GWlpedy0AwiEcyxPiGK/ACet4N2aOK7RulQCwdenRh9Ie/vnNL0kHCTgmnuY91N4KGJThpqKTIM6WQsOq2sCvkPDMXn5StlbkVKNZKq4gDga+SHtDmp7XMXEuslHONy2pyx4kJ8JnP9699G4mpYZuEA2aoMyTzCdB9rnytqaY5aoeJ2Zj1YlifMyLsS4Kp9TGLwtzukSt/J/hSmEB043Zx4ZKPw385ZJNPKL4vUkxEROkhERAPLuALk2Eq2295L3p0czzbkP1Pu8dJI7X2XXr5emVF5gKbnuvfT+u6R9PdNhpUX+UzHe7pbRW32L61BbtkZsvZoY+kqPrnctm3nyHfr0tkZZKVMAAAAAaAaW7pWsXhjSrikbHmCP8ALe4t9oSxYP8Ahp9xfgJzpWsuOMNHblw8meIi82FBpbN/tj/cHwEzb2fwx/m/CZoehdsQ4pmzWX6RXLh6hTMW2MPXRb1DxDPL0pPLvpTBZNqE1jvyaIxy4vJO7vWNBDbr8TKgEA2hSIH93W/5tCTGzsJiGpg0nKpnYGqBobHL0R535yLwzr+1UwyN6ThezcYI4eOnxCwVcyeH2GVynmNax5ffgnGOHJ58y03nq8x3i89MyH2vTVlIcArzvpIWtUFFuL0o4RpU4hdO6p1X7Xt6nb2+37rX/wBzU/AZs4XClh2eHK2v/qY+q8TUUsvt2wX1bJtvYkMBjuPJrBvce8fpNyRBwLjmgP3j+klKIbhHEQTztLqJWYxYiuaj/wCWe5QflC2NTphcVTHCxqBagGjBr2cj617Z8756Cbm0t7imOWiLehQ8FQ8yzW7V+QX/ALu6bXykj9wc9KlL/moPzlkmmmZbHGcZfQ3dzT+6p4v+IybkDuS37qvczfr+ckdobXoUP4tVVPS92Pgo7R8hOx4RODSgvQ3ZAb77UNDCsQbM5FNf8wJJ/lDedpqneqpWJXCYZ6ljYu/YQf10JWMRuzWxXCcZX9U3VKICqpPO7AlvPTrDeVsRlLUmoHM6VPmfZJrd/Yj4qoFFwgPbfoOg+0eQ85dcNuPhVNz6Sp3M2X+gCWLD0FRQqKFUaACwHkJXGvzM8OlefEfaNJUUKosqgADoALAT3ES42iIiAIiIAiIgFL3i/tieB+FKS+D/AIafcX4CRG8I/fF8/wANKSuEPzafcX4CYaP1p++5os+SJsXi88Xjim0oNPCV1TFOWNhwryJ5d097xYtKlMBCSRf6LDkeomSrhabG7IpPUiY3wdAC7JTA6kDnkNZmnVNqUVjDLYyjlM2NiY6mlFVYkEX+i3Mk8hK0gP7ZTaxtwVBextm9EgeOR9knVwVAi4p0yO5VM9LhaYNwig9QokHROSim1sSVkU2/Mzkzwzzy7TTxFW01lB429V/dq4/2NT8Bm7szbFCmCKlamhyyZ1B06XvKDvBtCsXKsSKZ04dG7mPXu0kMAJmn+opeRRZ1WhOCRdN/MLSxBXE0KlOqUXhqKjBmCAkq9hnYEtfxvoDNDdHeKpQqKjuWosQpBN+C+QZb+qBzGlr85XUNrEGxGhHKTu7bYepVWliKPEXNldSyniPJ1Q2IP1rX631ElLMsoyKblPK2Z92lsx32hUogZvWJ8FftlvAKb+Ut/wApP9gqffpf81JsVMGcLUNcI1ZOAIfpVaaAk9kn+Kued+1kM2sAI7f/ABtOrs/jpuGV6lKxHOzhvy0lmMJmjQoxl9clb2aMXVtQoVGVT2iFPCBoCzOBxAaCwPlLbsjcqhT7VX519Te4W/hq3mfKfPk/ogUXe2Zfh8lUEe9jLDtHi9FU4PX4G4fvcJt74hHbLFVa06nuaGy9t0KlV8PSy9EOQAU2NmCW5A29uUl5y3c2qtKq1djanSpniPUtkqDqTyHdMG3N4q+IY3YpT5U1Nhb7RHrHxy7oVm25xdQlHLOrioL2uL9Lz1OGcI6TonyeUq5pvUqVHNM9lFYkjL1mF9Byy6GdjZl4wSrv1yxgt8REsNAiIgCIiAIiIBTd4B++L4H8NOSOEPzafcX4CaO3h+9g9zfClNrBt82n3F+AmGj9afvuaLPkiZyZ84p4LTyWm0oMvFIzeOsPQMtxclMudg6k5eAM19ubW9GOBfXPuH6yLxWyXWi1aq1mFiF1ObAHiPI5nIf+JjvveJQgs7b/AEL6q+JSfoTm7tZfQKoYcQ4ri4uLux085JEynYXYhq0VrU3s/a7Jy9ViBwsPVNhz58xJTYO1mcmlU/iLfMixNsiD9of1pOUWtRjGaxssPzO2wTbcX6k0816i3mUzwZqbKCF29gl/Z6zWzFNyPEKSJno7j0KvEVd6drZZMM7/AFs/fMm3j+7V/wDcv+EyxbHF1cA2vbPpkc5ml+tFfRk5VxlW9SK7T+T2kPXxD27lVfebywbJ2ThMN/DChtC7MCx8zp4CwlHwp4x26ZcW5MOmp4iM5tVcKrAA0XytbtgWJt0qSmPWrlR/ckuihBnQlrKdGB8CJzn5QtleiKtTbhpVqoYpy9OqsbgfaXjPivhaUobLo1AvHh6lTM61Byt1qTS3jwyU8LVIw/Dw03ILuG4SFNmUcTdoctPKWvqdUd0V29OpRayT24rgYZyTYCobnu4EN59feg1XNPBUjiGGtQngpL38diW8hnyMo2yW9Pag1Zlo+u6ICzOcgBwqCTpz7I1OgnR9nVkpoEpUHRBoOwL957RN/HOXK6KWG8GamM5wWFhef+FX2ruji2XsvRILM5poDTHG2pFyeLLIXIsNLZ3gH3axgNjh38uEj2g2nU1xo5qw8gfwkmbKsCLg3EklCfDOT6VcvJz3Ye49RmDYjsIPoAgs3cSMlHnfw1nQKVMKAqgBQAABoANAJ7iWRio8E664wWwiIkiwREQBERAEREAp+8P9pv3H8NOZcG3zafcX4CYd5f45P9eqk+4Jvmk+4v4RMFH6s/fc0z+SJsM0xmpPDvMD1JsyUFXqbTVcU1SoCwR2sBbVSQuvQ5+UybR3wp1kaitNwW5kryIbQHumnjKxw+M9Ja6MS3iG9ceINz7OsnNu11bCu6MCOyQR99Z5iUkprV55WOTa9OYvHkaWzN5VoUlpmmzWLZ3A1YnTznintFKuJFVVK31BOrcJGo0vlN7YeO4cIjO1gOP8b6Dme6RGCqtia71bdlRfPMAW4VXnnz8jITcnCKz5beh2KjqbwSmMw6Obujjwct7gzCfaOGogcPo2tn9Bxn/lUQtL7DeIqfkz/lM9M5m5q/S5A8+4SnOSXBuLs2g6niWqbAWsK3MdTMGDx7UsdTpA1FpFKpZSQeLhpsw5kgi187aSSw/qns129X6QXl95e+Q+Cp//ANC/C6/MVh2n4yTw6DtNbmb35W5y6O0oteZFbpp+RBbvjiW5QHK90bhY3F7n1c/MycCW+hW+j/fHv/2srW69h6qIcrEg2Jy7h+csxokn1HvplVOt/vdMpni/ftlk+SV2UmS/N4j6X9/z/wCLNXb+yjiKbUQnB6RSvG7l2Xiy4l9bMXvqNJt7NoHLsPqdazaacmPO884vBBiEZUXiyJViWsdQCVB0vzl7fgKUvEY9hYFadMU8KOCkMjWI4nqkZFlvkRf6TXHQWzm7jqNGlT46qtUHEo7TFzd2VBYMbDNhpaZ8fXFGi7qB2EJA5ZDIeGkq9dnZWqk8RV6akn/aOEy6WuTachDVuzPf1Hw8Rit/8LPT2ehVWpF6VwCOFrDMXzQ3Q+yZMHjnSoKdWwZvVYZLUtqLH1XAubZ5C45gQGDetScWVipCtkCQysL8vpDMf+5ZMfhhUplL2J0YaqwzVh3g2Mk1oeUSpt+JHEkTVNwRcT1IbdvHGpTBYWbMMOlRDwuB3XB8rSZnqU2fEgpFM46ZYEREtIiIiAIiIAiIgFN3pPzp8R+FJjwTfNU/uL+ET7vc1qjeI/Ck18DU+ap/cX8Inn0/qz99zTP5Imaq8wqhe4UqGtlxXtfynmq8+YV+0R2cx9LQ5jKX2yxF4KobyNHHbOdhw1WRsxbhuADmeYvy6z7hdhURcFXANw1nDBuGxNwSpHLnNqtTu/8ADp6j1GK8yDoq9RPVBbi/o2zBOdVuaK3WeVqbllm5bLYwYvdqkUso4Qt7K1V7WPavlfW+g98icFtBKa1qKqLUxcm1xdmCZ3zbz5CWXG0Oyb0aFtO2xPK4+g0omCcA48dixoG4X1Rmwz6+t05GWQ+fbyf8DmO/0LJRQkDs8X3KhA9hKfCZKQb6lXn/AHi9O95H7Go9hbUqYGXqOVP+kL8ZI0aJy+bq6HSsf++Z0/ftkmiYwqGxvRr/AEf75Ry7qsjMCn7+VKkXw9YetxMbgZEm9su852kvhcOxU2pucx61ZiNOfab4SI2XQ4doMoRAxw1XKm175r6xKi3L3TXFeKPqVLiXoVHd5gbKRSY8g4zA6HI/CW39ja+VGhkRoxHwpyp7AcBQDUpn7Lix08fylopUwbEUaBzJ18PsGZIl1nJLbPwhsCaFE2AyLE3vnzpzIKapVUAUFN/VpgX06i3wmDAUwLXpYfIE5t32/wAOZFxINRQr0iL+rTGlrakH8hL2/AUr5iSxdAVEZG0ZSp8CLZd8rGKwFSmD6TNLr2geyWDApcajtWyOXK5k5tk1BRY0yQwsctbBgWA7yoI85CVNol8OyElmL0mBve6iohNj3AEydWTB1nw3hS2e+H/RI7P27w2RwOEWUEcrZZywXlL2hUVmTgGYpIrW+k4GQ8Rpfnfulvw68KKDqFA9gixJbjpJyeYN5Sxv/Rq7v5YjEKNBXv8AzUabH3m8s0rO6h42qVuVSq7DvVQKSHzCg+cs029Gv+v7l1/zCIiaykREQBERAEjsftqlSbhYkt0Av79PfJGUbe8fOv5fhEhOWEV2ScVlETvjvBTJY2cE2IHAx5KNVuOXWauA25RFKmC5BCLccL68I7pVMVUbiIudepmrVew1JJ7zlMkVpk5eZXLq5NJY4LtU25R+uf5X/SZ9kbTR3Kgj1D64spF1FiTpr0nNahPU+2T/AMn9UpimIJHzLZ2J+khztoO/Kctm9DJUXSlYkXWvh+1/Ao8vVPj9gdJkwmHHD/BXQ/S+yn9ecjsRiFaoAvoKmXRRoCOjTbw2HyF6OG01sPqr/s+73zzdW57LWxubRwoAJNDDjvOZ0GedP85zxMciPigXTtU2VeEdkWJY3se4dOcum0MRSVWJOFpkXN7KdbEDRZzXamJZ6wIbizsCqkDXlrxHwJlsHmX5OcR/H8l42LRDIvDSwz3+lfP3U2t7ZJU8M3+FT0+u3/ZIbZlamxUH9mqt9pQDnfI34j7pL4fCjX0GH0v7/wDdylEmTVHD9k3oUDoM2JzA1zpyM2BSX/5F7GnYYaplTsADdBbLx6CbVNKaDtJhk5Xy68V81Xw1mLdyuGx7gOGthqmaiw9an3n4zTW8zj6lXEZehT93cTYW9Kqg/wCIvw7S5Sw02VuHtYds/qju7zK1u5XKgXfhz+mht5MLA+0yzDGLlevQOZ1A6ffmaOxfbySmz6iKAeLDpy9UdTnqOsbR2mEBqs5qLTBc8C5cKi5AzOdhpeeNn45bC2Iojnko9n8T+rzX25VDo92d7o3LhT1TobZ+HEb9Ja91goe2WWHCYpKqLUpsHpuLqw5gyM27ssCmXoofScSZLzBdePs6aFjcSg7LxdbCsWoN2WN2pt6jdT9lu8eYNpbMJvmjD5ynWpn7PC48ja/uEtdcovKMUb6bo4lt6li2Vs9EVHKWqFQTfUEjO19Oc19qYs1CaFI91Vx/dqdVB/xCMgOV7nlf3gqb4pONDVKG47TLTGWvqL6Qe2TmzdkJSAyGWgAsq9SBzPeZKFFlj32L4yrrjiP7GXZODFOmABw5AAfVUCwWbsRPUhFRWEZ28vLEREkcEREAT4zAAk5AZmfZr7QF6VQdUb8JnG8II1cTtgKbLTd/DhAH85Eru1cPUruzBQvFbItc6Acgekyu+WRI8CR8Jhem3+I/8x/OeW+pnLk0uiDWGip4jdcq5FSoqEnTiu3kth7yJE47dtlufSrw9S1O58lc5906HQogntEt943mXGUaYQ2RRlyUD4SmVz4X9f4P+JT3j/P+nLKW7VeoyrSs7NoL8N8r/Sy0k5szdLF4NvTVlCqV4BwPduIkEaA5WU+6Sm6KE7QQ25t7OBpe96ME9WiFQcRDg2uBlZgbXy5y+qMrKJOW7K3RVXdFx2OY4nHE1LVHYg8qq5DzLflJLDvRsp4sML2HqplfL8pmOycQp9SqP8pPvWwmehQri3UW1ptyufrdcpi0yXY3uSZpYnHKEstel6uioL+5+7pKRU2dWrtUqUuJlw/bqMbKVU5AopHaN1PWdCxmysRUAFqh19VGHPq1xNvYG6NWnh8YrZPiKYReIrcWD68OQzYeyX01ycuOz/grnOKjz7yVfZuJyUGrTy5PTIPndh8JIUHp3zbD/wAq9R3z3S2Bi6VgVqfyhh/omRMNVGtwf923X70o0Sjyvf4LNUXwzZw+KRbcNaiNdEHXucTxuY/FtF8yb4d87WHr0tL/AKmZFo1SLDiOfJG/Uzf3S2LWTEms4YJ6Jl7QAN2ZDpYH6Jl1EZO2OxXNpQZQdgllFi1Rc9ODiHtAPxljpYk2F61NbHmpHxcT3Q3TxFIkWqEA5FSrA94uCZmbZlYZfO+dP8wolPwpx5Xv8FsrIyezMaYwED58Hsn1UJ65ZOZH7QxaWIDVWPCx7QsNOXZHxMlhs2sRb50+Cf8A5MzbK3YqmsjVEvTB7QcLYjmCvO/eJKFU5SSS9/grlKOl7lBFUSRWkwCkUnYML30Hhax9t51o7v4P/wCrh/8AhU/0lA2vSBPo7cPAbW0tbumrq9dWnHc83oujhl/E38iW3fx9dafArU0C3NjYtnnobH3eckX2riBb52met1GnUAG590rmBThWwJ9sk8GDl+sqjdNrlm9wjHZJEg+3sQufFQcdArqfbxkTNg96gSBUpFb81biHsIBmzhFFtBIraxHpFHePjLY32J8kHGD7FwiInqmQREQBERAI6vsSgxvwFT9lmUewG3umu27tPlUqjzT81MmYlbqg+UiSnLzIZd3UH97VPmn5LMe09mUqdJn4S5FrBqjgZkDPh5Z30k7PFWmGBVgCDqDIuiGNkvwdVks7s54+Ixi3FMJRB5UVS577m7HznwB2pkVMRjBUPMmqFXvX0dwf81pc32FSOhdfA3/FeYm2Av1z5qDPPfR3p/Nn7mpXw8sFRcU6ZAH7VXJGqtWsD9rjYe64nw1a5BCYeqDfJvS1ky7lD699z4S3rsED6f8ApH6zINijm7eVh8bzr6a97ce/ud+NAoC7Q2jQN2ruF6OQ+XTO59suGL3jqUsFRxDUeOpV4QFU8I7SswYnOwsNM8zbvkiuwqF7snGftniH8unum1jsClVeFhkDcWyIIyuPaZfT09tcX4t+30KrLYSa2Oa435QMdewo0qfcVcn2kge6b+H2htSqnHTxdAjrTRXA7myLqe7g85Zau7p+i6kd6294/SaVTddiblUP+ZvzEolDqU98linT2SNalj8QD28Y9unoqVOx53Z1sR7Jo4ve+rTZlGIVivI0lcNkDlUpsoOttJKUd0lBv6Cl5hT8RN5dhsBZUor4KB8FnM9S+z/c7mr3grezvlGqk/O4YMvNqZIsPum4J7riXDeHapoYZqyqGPZADZDtsBc26XmkN2uI3qVMuij8zp7JN4vBpUQ03F1NsvDMZ+U1Uxv0SU3v2KLJV6k4r1OevvDjWN2qlE5+ippp9kvf4z1iNrKyW/a8Qp+txVAx8eC6DyWWk7tgepUy6Mt/eLfCa1TdxydKZ82HwWZHT1K539+perKvQreyEqVDf/5Osb/R9IQQehNS1/Gw8JubUrkdk1eMg8+F8up9IrWPg3lJpNhVB9Gn7f8AxN2hs+qPqDzJ/wCmR+Be1hZXv1O/FrTzyVGmFHaNLjH2S6N5WbgPhwy2Ju7S5PUHmv5rMp2QWN6lS46KLeRJJ/KSgE19N0zin8Tf8FF1qk/DsRybHUZekq28VHwUTJh9k0UbiCXbqzMxB6jiJt5Teia1XBcJFOp+YiIkyIiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgH/9k=">
+      </div>
+    </section>
+
+    <!-- Login Section -->
+    <section id="login" class="hidden flex flex-col justify-center items-center px-6 py-20">
+      <div class="bg-white p-10 rounded-2xl shadow-lg max-w-md w-full">
+        <h2 class="text-2xl font-bold text-center text-blue-800 mb-6">Login to WealthMate</h2>
+        <form class="space-y-5">
+          <div>
+            <label class="block mb-1 text-gray-700 font-semibold">Email</label>
+            <input type="email" placeholder="Enter your email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block mb-1 text-gray-700 font-semibold">Password</label>
+            <input type="password" placeholder="Enter your password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+          </div>
+          <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg shadow-md transition duration-300">Login</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Income Section -->
+    <section id="income" class="hidden flex flex-col justify-center items-center px-6 py-20">
+      <div class="bg-white p-10 rounded-2xl shadow-lg max-w-xl w-full">
+        <h2 class="text-2xl font-bold text-center text-green-700 mb-6">Enter Your Income Details</h2>
+        <form id="incomeForm" class="space-y-5">
+          <div>
+            <label class="block mb-1 text-gray-700 font-semibold">Total Monthly Income</label>
+            <input type="number" id="totalIncome" placeholder="Enter total income" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none" />
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block mb-1 text-gray-700 font-semibold">Income Tax</label>
+              <input type="number" id="incomeTax" placeholder="Enter tax amount" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block mb-1 text-gray-700 font-semibold">Policy Deduction</label>
+              <input type="number" id="policy" placeholder="Enter policy amount" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block mb-1 text-gray-700 font-semibold">Loan EMI</label>
+              <input type="number" id="loan" placeholder="Enter loan EMI" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <p class="text-lg text-green-700 font-semibold">Remaining Balance: ₹<span id="remainingBalance">0</span></p>
+          </div>
+          <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 rounded-lg shadow-md transition duration-300">Submit Income</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Expenses Section -->
+    <section id="expenses" class="hidden flex flex-col justify-center items-center px-6 py-20">
+      <div class="bg-white p-10 rounded-2xl shadow-lg max-w-xl w-full">
+        <h2 class="text-2xl font-bold text-center text-red-600 mb-6">Enter Your Expenses</h2>
+        <form class="space-y-5">
+          <div>
+            <label class="block mb-1 text-gray-700 font-semibold">Electricity Bill</label>
+            <input type="number" placeholder="₹" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block mb-1 text-gray-700 font-semibold">Milk Bill</label>
+            <input type="number" placeholder="₹" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block mb-1 text-gray-700 font-semibold">Grocery Bill</label>
+            <input type="number" placeholder="₹" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block mb-1 text-gray-700 font-semibold">Other Expenses</label>
+            <input type="number" placeholder="₹" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-400 focus:outline-none" />
+          </div>
+          <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-2 rounded-lg shadow-md transition duration-300">Submit Expenses</button>
+        </form>
+      </div>
+    </section>
+    <!-- Savings Section -->
+<section id="savings" class="hidden flex flex-col justify-center items-center px-6 py-20">
+  <div class="bg-white p-10 rounded-2xl shadow-lg max-w-xl w-full">
+    <h2 class="text-2xl font-bold text-center text-purple-700 mb-6">Savings Suggestions</h2>
+    
+    <div id="savingsOutput" class="text-gray-800 space-y-3 text-base">
+      <p class="mb-3">We’ll recommend savings options based on your remaining balance.</p>
+      <p><strong>Total Income:</strong> ₹<span id="displayIncome">0</span></p>
+      <p><strong>Total Deductions:</strong> ₹<span id="displayDeductions">0</span></p>
+      <p><strong>Remaining Balance:</strong> ₹<span id="displaySavings">0</span></p>
+      <hr class="my-4">
+      <div>
+        <p class="font-semibold text-purple-600">💡 Suggested Saving Options:</p>
+        <ul id="suggestions" class="list-disc ml-6 mt-2 text-gray-700"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Recommendations Section -->
+<section id="recommendations" class="hidden flex flex-col justify-center items-center px-6 py-20">
+  <div class="bg-white p-10 rounded-2xl shadow-lg max-w-2xl w-full">
+    <h2 class="text-2xl font-bold text-center text-purple-700 mb-6">Savings Scheme Recommendations</h2>
+    <div class="space-y-6">
+      <div class="p-6 border-l-4 border-purple-400 bg-purple-50 rounded-xl shadow-md">
+        <h3 class="text-lg font-semibold text-purple-800">💰 Recurring Deposit (RD)</h3>
+        <p class="text-gray-700">A great low-risk monthly saving plan with fixed interest. Best if you want to save steadily.</p>
+      </div>
+      <div class="p-6 border-l-4 border-green-400 bg-green-50 rounded-xl shadow-md">
+        <h3 class="text-lg font-semibold text-green-800">📈 Mutual Funds (SIP)</h3>
+        <p class="text-gray-700">Ideal if you’re comfortable with moderate risk and want higher returns over time.</p>
+      </div>
+      <div class="p-6 border-l-4 border-blue-400 bg-blue-50 rounded-xl shadow-md">
+        <h3 class="text-lg font-semibold text-blue-800">🏦 Public Provident Fund (PPF)</h3>
+        <p class="text-gray-700">Long-term saving option with tax benefits. Lock-in period of 15 years with safe returns.</p>
+      </div>
+      <div class="text-center mt-8">
+        <button onclick="alert('More personalized schemes coming soon!')" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-full font-semibold shadow-md transition transform hover:scale-105">Explore More</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+    
+    <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js"></script>
+
+  <script>
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    // Save Expenses to Firestore
+    function saveExpenses() {
+      const user = auth.currentUser;
+      if (!user) {
+        document.getElementById("expense-msg").textContent = "Please login first.";
+        return;
+      }
+      const data = {
+        electricity: Number(document.getElementById("electricity").value),
+        milk: Number(document.getElementById("milk").value),
+        grocery: Number(document.getElementById("grocery").value),
+        other: Number(document.getElementById("other").value),
+        timestamp: new Date()
+      };
+
+      db.collection("users").doc(user.uid).collection("expenses").add(data)
+        .then(() => {
+          document.getElementById("expense-msg").textContent = "Expenses saved successfully!";
+        })
+        .catch(error => {
+          document.getElementById("expense-msg").textContent = "Error: " + error.message;
+        });
+    }
+    </script>
+
+    <!-- JavaScript for section switching and income calc -->
+    <script>
+      function showSection(id) {
+        document.querySelectorAll('section').forEach(sec => {
+          sec.classList.add('hidden');
+          sec.classList.remove('active');
+        });
+        document.getElementById(id).classList.remove('hidden');
+        document.getElementById(id).classList.add('active');
+      }
+
+      const incomeFields = ['totalIncome', 'incomeTax', 'policy', 'loan'];
+      incomeFields.forEach(id => {
+        document.getElementById(id).addEventListener('input', calculateRemaining);
+      });
+
+      function calculateRemaining() {
+        const total = Number(document.getElementById('totalIncome').value) || 0;
+        const tax = Number(document.getElementById('incomeTax').value) || 0;
+        const policy = Number(document.getElementById('policy').value) || 0;
+        const loan = Number(document.getElementById('loan').value) || 0;
+        const balance = total - (tax + policy + loan);
+        document.getElementById('remainingBalance').textContent = balance >= 0 ? balance : 0;
+      }
+      function showSection(id) {
+  document.querySelectorAll('section').forEach(sec => {
+    sec.classList.add('hidden');
+    sec.classList.remove('active');
+  });
+  document.getElementById(id).classList.remove('hidden');
+  document.getElementById(id).classList.add('active');
+
+  if (id === 'savings') {
+    showSavingsSuggestions();
+  }
+}
+
+function showSavingsSuggestions() {
+  const total = Number(document.getElementById('totalIncome').value) || 0;
+  const tax = Number(document.getElementById('incomeTax').value) || 0;
+  const policy = Number(document.getElementById('policy').value) || 0;
+  const loan = Number(document.getElementById('loan').value) || 0;
+
+  const deductions = tax + policy + loan;
+  const remaining = total - deductions;
+
+  document.getElementById('displayIncome').textContent = total;
+  document.getElementById('displayDeductions').textContent = deductions;
+  document.getElementById('displaySavings').textContent = remaining >= 0 ? remaining : 0;
+
+  const suggestionsList = document.getElementById('suggestions');
+  suggestionsList.innerHTML = "";
+
+  if (remaining <= 0) {
+    suggestionsList.innerHTML = `<li class="text-red-600">Reduce expenses to begin saving.</li>`;
+  } else if (remaining <= 5000) {
+    suggestionsList.innerHTML += `<li>Open a basic savings account</li>`;
+    suggestionsList.innerHTML += `<li>Use a Recurring Deposit (RD)</li>`;
+    suggestionsList.innerHTML += `<li>Try small SIPs in Liquid Mutual Funds</li>`;
+  } else if (remaining <= 20000) {
+    suggestionsList.innerHTML += `<li>Invest monthly in Balanced Mutual Funds</li>`;
+    suggestionsList.innerHTML += `<li>Open a PPF account for long-term saving</li>`;
+    suggestionsList.innerHTML += `<li>Consider Digital Gold or NPS</li>`;
+  } else {
+    suggestionsList.innerHTML += `<li>Start SIP in Index Mutual Funds</li>`;
+    suggestionsList.innerHTML += `<li>Invest in Fixed Deposits (FD)</li>`;
+    suggestionsList.innerHTML += `<li>Explore ULIP or Retirement Schemes</li>`;
+  }
+}
+
+    </script>
+    <script type="module">
+      // Import the functions you need from the SDKs you need
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+      import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-analytics.js";
+      // TODO: Add SDKs for Firebase products that you want to use
+      // https://firebase.google.com/docs/web/setup#available-libraries
+    
+      // Your web app's Firebase configuration
+      // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+      const firebaseConfig = {
+        apiKey: "AIzaSyBUj4f5iT83vjG_LW24klFCO8CFlOIqnuc",
+        authDomain: "wealthmate-3ba2a.firebaseapp.com",
+        databaseURL: "https://wealthmate-3ba2a-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "wealthmate-3ba2a",
+        storageBucket: "wealthmate-3ba2a.firebasestorage.app",
+        messagingSenderId: "16536694127",
+        appId: "1:16536694127:web:068f9b121df173ecd6cc9a",
+        measurementId: "G-LCN0HGRV56"
+      };
+    
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+      const analytics = getAnalytics(app);
+      // Handle income form submission
+  const incomeForm = document.getElementById('incomeForm');
+  incomeForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const totalIncome = Number(document.getElementById('totalIncome').value);
+    const incomeTax = Number(document.getElementById('incomeTax').value);
+    const policy = Number(document.getElementById('policy').value);
+    const loan = Number(document.getElementById('loan').value);
+    const remaining = totalIncome - (incomeTax + policy + loan);
+
+    // Check if user is logged in
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        try {
+          await addDoc(collection(db, "incomes"), {
+            uid: user.uid,
+            totalIncome,
+            incomeTax,
+            policy,
+            loan,
+            remaining,
+            timestamp: new Date()
+          });
+          alert("Income data saved successfully!");
+        } catch (error) {
+          console.error("Error saving income data: ", error);
+          alert("Error saving income.");
+        }
+      } else {
+        alert("You must be logged in to save income data.");
+      }
+    });
+  });
+    </script>
+  </body>
+</html>
